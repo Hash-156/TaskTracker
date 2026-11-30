@@ -1,0 +1,27 @@
+public class Task {
+    private String desc;
+    private int id;
+    private Status status;
+
+    public Task(String desc, int id) {
+        this.desc = desc;
+        this.id = id;
+        this.status = Status.PENDING;
+    }
+
+    public String getDesc() {
+        return desc;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void markCompleted() {
+        this.status = Status.COMPLETED;
+    }
+}
