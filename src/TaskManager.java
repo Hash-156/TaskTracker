@@ -5,6 +5,22 @@ public class TaskManager {
     private ArrayList<Task> tasks = new ArrayList<>();
     private int nextId;
 
+    public void displayTasks() {
+        if(tasks.isEmpty()) {
+            System.out.println("No tasks found.");
+            return;
+
+        }
+
+        for(Task task : tasks) {
+            System.out.println("--------------------");
+            System.out.println("ID: "+task.getId());
+            System.out.println("Description: "+ task.getDesc());
+            System.out.println("Status: "+ task.getStatus());
+        }
+        System.out.println("--------------------");
+    }
+
     public TaskManager() {
         nextId = 1;
     }

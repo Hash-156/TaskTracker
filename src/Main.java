@@ -15,6 +15,8 @@ public class Main {
         System.out.println("Task added successfully!");
         System.out.println("Task ID: " + task.getId());
 
+        taskManager.displayTasks();
+
         scanner.close();
 
     }
