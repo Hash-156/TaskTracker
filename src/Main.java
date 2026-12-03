@@ -13,7 +13,8 @@ public class Main {
             System.out.println("\n===== TASK TRACKER =====");
             System.out.println("1. Add Task");
             System.out.println("2. View All Tasks");
-            System.out.println("3. Exit");
+            System.out.println("3. Mark task as Completed");
+            System.out.println("4. Exit");
             System.out.print("Choose an option: ");
 
             int choice = scanner.nextInt();
@@ -35,6 +36,20 @@ public class Main {
                 }
 
                 case 3: {
+                    System.out.print("Enter task ID: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if(taskManager.markTaskCompleted(id)) {
+                        System.out.println("Task marked as completed.");
+                    }
+                    else {
+                        System.out.println("Invalid task ID.");
+                    }
+                    break;
+                }
+
+                case 4: {
                     running = false;
                     System.out.println("Exit!");
                     break;
