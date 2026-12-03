@@ -38,4 +38,15 @@ public class TaskManager {
     public ArrayList<Task> getAllTasks() {
         return tasks;
     }
+
+    public boolean markTaskCompleted(int id) {
+        for(Task task : tasks) {
+            if(task.getId() == id) {
+                task.setStatus(Status.COMPLETED);
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
