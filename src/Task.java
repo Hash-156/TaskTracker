@@ -9,6 +9,10 @@ public class Task {
         this.status = Status.PENDING;
     }
 
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
     public String getDesc() {
         return desc;
     }
