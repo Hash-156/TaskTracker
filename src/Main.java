@@ -14,6 +14,7 @@ public class Main {
             System.out.println("1. Add Task");
             System.out.println("2. View All Tasks");
             System.out.println("3. Mark task as Completed");
+            System.out.println("4. Delete Task");
             System.out.println("4. Exit");
             System.out.print("Choose an option: ");
 
@@ -50,13 +51,26 @@ public class Main {
                 }
 
                 case 4: {
+                    System.out.print("Enter Task ID to delete: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if(taskManager.deleteTask(id)) {
+                        System.out.println("Task Deleted");
+                    }
+                    else {
+                        System.out.println("Invalid Task ID");
+                    }
+                }
+
+                case 5: {
                     running = false;
                     System.out.println("Exit!");
                     break;
                 }
 
                 default: {
-                    System.out.println("Invalid.");
+                    System.out.println("Invalid Option.");
                 }
 
             }
