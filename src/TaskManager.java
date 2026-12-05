@@ -59,4 +59,19 @@ public class TaskManager {
         }
         return false;
     }
+
+    public void displayTasksByStatus(Status status) {
+        boolean found = false;
+
+        for(Task task : tasks) {
+            if(status == null || task.getStatus() == status) {
+                System.out.println("ID: "+task.getId()+" | Description "+task.getDesc()+" | Status: "+task.getStatus());
+            }
+            found = true;
+        }
+
+        if(!found){
+            System.out.println("No task found.");
+        }
+    }
 }

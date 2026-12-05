@@ -15,7 +15,8 @@ public class Main {
             System.out.println("2. View All Tasks");
             System.out.println("3. Mark task as Completed");
             System.out.println("4. Delete Task");
-            System.out.println("5. Exit");
+            System.out.println("5. Filter Task by status");
+            System.out.println("6. Exit");
             System.out.print("Choose an option: ");
 
             String choice = scanner.nextLine().trim();
@@ -81,13 +82,42 @@ public class Main {
                 }
 
                 case "5": {
+                    System.out.println("");
+                    System.out.println("1. All Tasks");
+                    System.out.println("2. Pending Tasks");
+                    System.out.println("3. Completed Tasks");
+                    System.out.println("Choose a filter");
+
+                    String filter = scanner.nextLine().trim();
+
+                    switch(filter){
+                        case "1":{
+                            taskManager.displayTasks();
+                            break;
+                        }
+                        case "2":{
+                            taskManager.displayTasksByStatus(Status.PENDING);
+                            break;
+                        }
+                        case "3":{
+                            taskManager.displayTasksByStatus(Status.COMPLETED);
+                            break;
+                        }
+                        default:{
+                            System.out.println("Invalid choice.");
+                        }
+                    }
+                    break;
+                }
+
+                case "6": {
                     running = false;
                     System.out.println("Exit!");
                     break;
                 }
 
                 default: {
-                    System.out.println("Invalid Option. Please select 1-5.");
+                    System.out.println("Invalid Option. Please select 1-6.");
                 }
 
             }
