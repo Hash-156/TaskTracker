@@ -15,62 +15,79 @@ public class Main {
             System.out.println("2. View All Tasks");
             System.out.println("3. Mark task as Completed");
             System.out.println("4. Delete Task");
-            System.out.println("4. Exit");
+            System.out.println("5. Exit");
             System.out.print("Choose an option: ");
 
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            String choice = scanner.nextLine().trim();
 
             switch(choice) {
-                case 1: {
+                case "1": {
                     System.out.print("Enter task description: ");
-                    String desc = scanner.nextLine();
+                    String desc = scanner.nextLine().trim();
 
-                    Task task = taskManager.addTask(desc);
-                    System.out.println("Task added! ID: " + task.getId());
+                    if(desc.isEmpty()) {
+                        System.out.println("Task description cannot be empty.");
+                    }
+                    else{
+                        taskManager.addTask(desc);
+                        System.out.println("Task added successfully.");
+                    }
                     break;
                 }
 
-                case 2: {
+                case "2": {
                     taskManager.displayTasks();
                     break;
                 }
 
-                case 3: {
+                case "3": {
                     System.out.print("Enter task ID: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    String id = scanner.nextLine().trim();
 
-                    if(taskManager.markTaskCompleted(id)) {
-                        System.out.println("Task marked as completed.");
+                    try{
+                        int intid = Integer.parseInt(id);
+
+                        if(taskManager.markTaskCompleted(intid)) {
+                            System.out.println("Task marked as completed");
+                        }
+                        else{
+                            System.out.println("Task id not found.");
+                        }
                     }
-                    else {
-                        System.out.println("Invalid task ID.");
+                    catch(NumberFormatException e) {
+                        System.out.println("Invalid ID.");
                     }
                     break;
                 }
 
-                case 4: {
+                case "4": {
                     System.out.print("Enter Task ID to delete: ");
-                    int id = scanner.nextInt();
-                    scanner.nextLine();
+                    String delId = scanner.nextLine().trim();
 
-                    if(taskManager.deleteTask(id)) {
-                        System.out.println("Task Deleted");
+                    try{
+                        int intdelId = Integer.parseInt(delId);
+
+                        if(taskManager.deleteTask(intdelId)) {
+                            System.out.println("Task Deleted.");
+                        }
+                        else{
+                            System.out.println("Task id not found.");
+                        }
                     }
-                    else {
-                        System.out.println("Invalid Task ID");
+                    catch(NumberFormatException e) {
+                        System.out.println("Invalid ID.");
                     }
+                    break;
                 }
 
-                case 5: {
+                case "5": {
                     running = false;
                     System.out.println("Exit!");
                     break;
                 }
 
                 default: {
-                    System.out.println("Invalid Option.");
+                    System.out.println("Invalid Option. Please select 1-5.");
                 }
 
             }
