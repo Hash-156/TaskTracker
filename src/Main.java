@@ -16,7 +16,8 @@ public class Main {
             System.out.println("3. Mark task as Completed");
             System.out.println("4. Delete Task");
             System.out.println("5. Filter Task by status");
-            System.out.println("6. Exit");
+            System.out.println("6. Edit Task description");
+            System.out.println("7. Exit");
             System.out.print("Choose an option: ");
 
             String choice = scanner.nextLine().trim();
@@ -111,6 +112,33 @@ public class Main {
                 }
 
                 case "6": {
+                    System.out.println("Enter task ID: ");
+                    String editId = scanner.nextLine().trim();
+
+                    try {
+                        int intEditid = Integer.parseInt(editId);
+
+                        System.out.println("Enter new description: ");
+                        String newDesc = scanner.nextLine().trim();
+
+                        if(newDesc.isEmpty()) {
+                            System.out.println("Description cannot be empty.");
+                        }
+
+                        else if (taskManager.updateTaskDescription(intEditid, newDesc)) {
+                            System.out.println("Task updated successfully.");
+                        }
+                        else {
+                            System.out.println("Task ID not found.");
+                        }
+                    }
+                    catch (NumberFormatException e) {
+                        System.out.println("Invalid ID. Please enter a number.");
+                    }
+                    break;
+                }
+
+                case "7": {
                     running = false;
                     System.out.println("Exit!");
                     break;

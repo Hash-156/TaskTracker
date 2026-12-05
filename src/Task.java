@@ -28,4 +28,8 @@ public class Task {
     public void markCompleted() {
         this.status = Status.COMPLETED;
     }
+
+    public void setDesc(String desc) {
+        this.desc = desc;
+    }
 }

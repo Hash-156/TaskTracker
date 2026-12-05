@@ -74,4 +74,15 @@ public class TaskManager {
             System.out.println("No task found.");
         }
     }
+
+    public boolean updateTaskDescription(int id, String newDesc) {
+
+        for(Task task : tasks) {
+            if(task.getId() == id) {
+                task.setDesc(newDesc);
+                return true;
+            }
+        }
+        return false;
+    }
 }
