@@ -7,8 +7,7 @@ public class TaskManager {
 
     public void displayTasks() {
         if(tasks.isEmpty()) {
-            System.out.println("No tasks found.");
-            return;
+            displayTasksByStatus(null);
 
         }
 
@@ -61,18 +60,44 @@ public class TaskManager {
     }
 
     public void displayTasksByStatus(Status status) {
-        boolean found = false;
+        int total = 0;
+        int pending = 0;
+        int completed = 0;
+
+        System.out.println("\n================ TASK LIST ================\n");
+        System.out.printf("%-6s %-30s %-12s%n", "ID", "DESCRIPTION", "STATUS");
+        System.out.println("------------------------------------------------");
 
         for(Task task : tasks) {
-            if(status == null || task.getStatus() == status) {
-                System.out.println("ID: "+task.getId()+" | Description "+task.getDesc()+" | Status: "+task.getStatus());
+            if(task.getStatus() == Status.PENDING) {
+                pending++;
             }
-            found = true;
+            else if(task.getStatus() == Status.COMPLETED) {
+                completed++;
+            }
+            if (status == null || task.getStatus() == status) {
+
+                System.out.printf("%-6d %-30s %-12s%n",
+                        task.getId(),
+                        task.getDesc(),
+                        task.getStatus());
+
+                total++;
+            }
         }
 
-        if(!found){
-            System.out.println("No task found.");
+        if (total == 0) {
+            System.out.println("No tasks found.");
         }
+
+        System.out.println("\nTotal Tasks: " + total);
+
+        if (status == null) {
+            System.out.println("Pending: " + pending);
+            System.out.println("Completed: " + completed);
+        }
+
+        System.out.println("============================================");
     }
 
     public boolean updateTaskDescription(int id, String newDesc) {
