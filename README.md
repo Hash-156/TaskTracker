@@ -1,50 +1,111 @@
+
 # Task Tracker
 
-A command-line Task Tracker application built with Java to practice programming fundamentals, object-oriented design, and problem-solving.
+A simple console-based task management application built using Java.
 
-## Project Goal
+Task Tracker allows users to create, view, update, complete, delete, and filter tasks. It also saves tasks locally so that data remains available after restarting the application.
 
-Create a simple application that allows users to manage their daily tasks through a command-line interface.
+## Features
 
-## Planned Features
+- Add new tasks
+- View all tasks
+- Mark tasks as completed
+- Delete tasks
+- Filter tasks by status (Pending / Completed)
+- Edit task descriptions
+- Automatically save tasks to a local file
+- Load previously saved tasks when the application starts
+- Input validation for invalid entries
 
-- [ ] Add a new task
-- [ ] View all tasks
-- [ ] Mark a task as completed
-- [ ] Delete a task
-- [ ] Exit the application
-- [ ] Handle invalid user input
-
-## Planned Technologies
+## Technologies Used
 
 - Java
-- Object-Oriented Programming
-- Java Collections Framework
-- Git and GitHub
+- Object Serialization
+- Git
+- GitHub
 
-## Development Progress
+## Project Structure
 
-**Status:** Planning
+TaskTracker/
+│
+├── Main.java
+├── Task.java
+├── TaskManager.java
+├── TaskStorage.java
+├── Status.java
+├── tasks.dat
+└── README.md
 
-This project is being developed incrementally. Features will be implemented, tested, and documented as development progresses.
+Note: tasks.dat is generated automatically when tasks are saved. It is excluded from Git.
 
-## Learning Objectives
+## Prerequisites
 
-- Practice Java fundamentals
-- Work with classes and objects
-- Manage collections of objects
-- Handle user input
-- Implement application logic
-- Debug and handle edge cases
-- Use Git to track development progress
+- Java JDK 21 or later
+- Git (optional, for cloning the repository)
+
+Check your Java installation:
+
+    java -version
+
+## Getting Started
+
+### 1. Clone the repository
+
+    git clone https://github.com/Hash-156/TaskTracker.git
+
+### 2. Navigate to the project directory
+
+    cd TaskTracker
+
+### 3. Compile the application
+
+    javac *.java
+
+### 4. Run the application
+
+    java Main
+
+## Usage
+
+When the application starts, the following menu is displayed:
+
+    ===== TASK TRACKER =====
+    1. Add Task
+    2. View All Tasks
+    3. Mark Task as Completed
+    4. Delete Task
+    5. Filter Tasks by Status
+    6. Edit Task Description
+    7. Exit
+
+Enter the corresponding number to perform an operation.
+
+### Example
+
+    Enter task description: Learn Java
+    Task added successfully.
+
+    Enter task description: Practice SQL
+    Task added successfully.
+
+Tasks can then be viewed, edited, completed, deleted, or filtered by status.
+
+## Data Persistence
+
+Task Tracker uses Java Object Serialization to store task information in a local file named `tasks.dat`.
+
+- Tasks are saved when they are added, edited, completed, or deleted.
+- Previously saved tasks are loaded automatically when the application starts.
+- Task IDs continue from the previous sequence.
+
+The `tasks.dat` file is generated locally and is not included in the GitHub repository.
 
 ## Future Improvements
 
-- Save tasks between application runs
-- Add priorities and due dates
-- Add task filtering
-- Integrate MySQL using JDBC
+This project is intentionally kept simple. Additional improvements may be considered in the future.
 
----
+## Author
 
-*Built as a hands-on learning project.*
+Mohammed Farhan I
+
+GitHub: https://github.com/Hash-156
