@@ -5,7 +5,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        TaskManager taskManager = new TaskManager();
+        TaskManager taskManager = TaskStorage.load();
 
         boolean running = true;
 
@@ -32,6 +32,7 @@ public class Main {
                     }
                     else{
                         taskManager.addTask(desc);
+                        TaskStorage.save(taskManager);
                         System.out.println("Task added successfully.");
                     }
                     break;
@@ -50,6 +51,7 @@ public class Main {
                         int intid = Integer.parseInt(id);
 
                         if(taskManager.markTaskCompleted(intid)) {
+                            TaskStorage.save(taskManager);
                             System.out.println("Task marked as completed");
                         }
                         else{
@@ -70,6 +72,7 @@ public class Main {
                         int intdelId = Integer.parseInt(delId);
 
                         if(taskManager.deleteTask(intdelId)) {
+                            TaskStorage.save(taskManager);
                             System.out.println("Task Deleted.");
                         }
                         else{
@@ -126,6 +129,7 @@ public class Main {
                         }
 
                         else if (taskManager.updateTaskDescription(intEditid, newDesc)) {
+                            TaskStorage.save(taskManager);
                             System.out.println("Task updated successfully.");
                         }
                         else {

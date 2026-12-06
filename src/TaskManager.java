@@ -1,8 +1,9 @@
 import java.util.ArrayList;
+import java.io.Serializable;
 
-public class TaskManager {
+public class TaskManager implements Serializable {
 
-    private ArrayList<Task> tasks = new ArrayList<>();
+    private final ArrayList<Task> tasks = new ArrayList<>();
     private int nextId;
 
     public void displayTasks() {
